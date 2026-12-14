@@ -12,10 +12,10 @@
   <meta property="og:image" content="https://vivek-budania.github.io/portfolio-c/vivek-budania.png">
   <link rel="canonical" href="https://vivek-budania.github.io/portfolio-c/">
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=2">
   <link rel="stylesheet" href="companion/portfolio-companion.css">
   <script defer src="companion/portfolio-companion.js"></script>
-  <script defer src="main.js?v=1"></script>
+  <script defer src="main.js?v=2"></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -50,12 +50,10 @@
         Vivek Budania
       </a>
       <nav aria-label="Main" id="nav">
-        <a href="#top" aria-current="location">Home</a>
         <a href="#experience">Experience</a>
         <a href="#work">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#journey">Education</a>
-        <a href="#community">Community</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="theme icon" aria-label="Dark mode" aria-pressed="false" hidden>
@@ -102,9 +100,9 @@
       <div class="wrap">
         <h2 id="impact-title">Four years at CarDekho</h2>
         <div class="results">
-          <a href="#sentry" data-project><strong>~800 <small>hrs</small></strong><span>Estimated analyst time saved each month with Sentry</span></a>
-          <a href="#segments" data-project><strong>Billions</strong><span>Browsing events analyzed across 40M+ users</span></a>
-          <a href="#warehouse" data-project><strong>98%</strong><span>Lower BigQuery scan costs after the pipeline redesign</span></a>
+          <a href="#card-sentry" data-project><strong>~800 <small>hrs</small></strong><span>Estimated analyst time saved each month with Sentry</span></a>
+          <a href="#card-segments" data-project><strong>Billions</strong><span>Browsing events analyzed across 40M+ users</span></a>
+          <a href="#card-warehouse" data-project><strong>98%</strong><span>Lower BigQuery scan costs after the pipeline redesign</span></a>
           <a href="#role"><strong>6</strong><span>Product analysts I led and mentored</span></a>
         </div>
       </div>
@@ -119,23 +117,23 @@
           <p>As a Senior Product Analyst, I led and mentored six product analysts. I also built tools that let product teams explore the data on their own.</p>
         </div>
         <ul class="case-list" aria-label="CarDekho case studies">
-          <li><a href="#segments" data-project>
+          <li><a href="#card-segments" data-project>
             <h3>Product analytics</h3>
             <p>I grouped shoppers by how they compared cars. Design changes informed by those groups were associated with <strong>20% higher engagement</strong>.</p>
           </a></li>
-          <li><a href="#forecast" data-project>
+          <li><a href="#card-forecast" data-project>
             <h3>Machine learning</h3>
             <p>I compared two models for forecasting campaign leads. Average error was <strong>7% with GluonTS</strong> and 9% with Prophet.</p>
           </a></li>
-          <li><a href="#warehouse" data-project>
+          <li><a href="#card-warehouse" data-project>
             <h3>Data engineering</h3>
             <p>I redesigned our pipelines using a medallion architecture, cutting <strong>BigQuery scan costs by 98%</strong>.</p>
           </a></li>
-          <li><a href="#slack" data-project>
+          <li><a href="#card-slack" data-project>
             <h3>Automated reporting</h3>
             <p>I built a Slack bot that flagged changes in metrics and answered follow-up questions. Teams spent <strong>30% less time</strong> retrieving data.</p>
           </a></li>
-          <li><a href="#sentry" data-project>
+          <li><a href="#card-sentry" data-project>
             <h3>AI engineering</h3>
             <p>I built <strong>Sentry</strong>, an AI assistant that answered analytics questions in plain English and saved an estimated <strong>800 analyst hours a month</strong>.</p>
           </a></li>
@@ -166,7 +164,7 @@
       <p role="status" class="sr-only"></p>
       <div class="gallery">
         <article id="sentry" data-featured data-category="ai">
-          <div class="brief">
+          <div class="brief" id="card-sentry" tabindex="-1">
             <p class="meta">Sentry <span>CarDekho</span></p>
             <h3>An AI assistant for product analytics</h3>
             <p>Sentry answers questions about product data in <strong>seconds instead of hours</strong>. One challenge was testing whether the data supported the explanations it gave.</p>
@@ -193,7 +191,7 @@
           </div>
         </article>
         <article id="spark" data-featured data-category="de">
-          <div class="brief">
+          <div class="brief" id="card-spark" tabindex="-1">
             <p class="meta">Dota 2 replays <span>Johns Hopkins</span></p>
             <h3>How we halved the runtime of a Spark query</h3>
             <p>We tracked lead changes across 9,385 Dota 2 matches. Grouping 189 million records by match cut runtime <strong>from 286 to 142 seconds</strong>. We verified that both queries returned the same results.</p>
@@ -226,7 +224,7 @@
           </div>
         </article>
         <article id="careloop" data-featured data-category="ai">
-          <div class="brief">
+          <div class="brief" id="card-careloop" tabindex="-1">
             <p class="meta">CareLoop <span>HopHacks 2026</span></p>
             <h3>A follow-up plan after a doctor’s visit</h3>
             <p>In <strong>36 hours</strong>, our team of four built a prototype that turns a visit transcript into a draft summary for the doctor and a checklist of medications, tests and next steps for the patient.</p>
@@ -246,7 +244,7 @@
           </div>
         </article>
         <article id="segments" data-category="ds">
-          <div class="brief">
+          <div class="brief" id="card-segments" tabindex="-1">
             <p class="meta">Buyer segmentation <span>CarDekho</span></p>
             <h3>How shoppers compare cars</h3>
             <p>I analyzed billions of browsing events from <strong>40M+ users</strong> to distinguish shoppers tracking one car’s price from those comparing several models.</p>
@@ -271,7 +269,7 @@
           </div>
         </article>
         <article id="warehouse" data-category="de">
-          <div class="brief">
+          <div class="brief" id="card-warehouse" tabindex="-1">
             <p class="meta">Data warehouse <span>CarDekho</span></p>
             <h3>Cutting query costs in BigQuery</h3>
             <p>I redesigned our data pipelines using a medallion architecture, cutting <strong>BigQuery scan costs by 98%</strong>.</p>
@@ -292,7 +290,7 @@
           </div>
         </article>
         <article id="forecast" data-category="ds">
-          <div class="brief">
+          <div class="brief" id="card-forecast" tabindex="-1">
             <p class="meta">Forecasting <span>CarDekho</span></p>
             <h3>Forecasting leads for campaign budgets</h3>
             <p>I compared two models for predicting how many sales leads a campaign would generate. Forecasts were off by <strong>7% on average</strong> with GluonTS and 9% with Prophet.</p>
@@ -314,7 +312,7 @@
           </div>
         </article>
         <article id="slack" data-category="ai">
-          <div class="brief">
+          <div class="brief" id="card-slack" tabindex="-1">
             <p class="meta">Slack agent <span>CarDekho</span></p>
             <h3>Metric alerts and answers in Slack</h3>
             <p>I built a bot that alerts teams when a metric changes and answers follow-up questions in Slack. Teams spent <strong>30% less time</strong> retrieving data.</p>
@@ -332,7 +330,7 @@
           </div>
         </article>
         <article id="draft" data-category="ds">
-          <div class="brief">
+          <div class="brief" id="card-draft" tabindex="-1">
             <p class="meta">Dota 2 draft <span>Personal project</span></p>
             <h3>Helping players choose a character</h3>
             <p>My tool recommends a character based on who your teammates have already picked. It uses win rates from <strong>50,000+ matches</strong>.</p>
@@ -364,7 +362,7 @@
               <li><svg aria-hidden="true"><use href="#tech-googlecloud"/></svg>Vertex AI</li>
             </ul>
             <p>AI agents · Prompt engineering<br>Guardrails · Agent evaluations</p>
-            <a data-project href="#sentry">Sentry <span aria-hidden="true">→</span></a>
+            <a data-project href="#card-sentry">Sentry <span aria-hidden="true">→</span></a>
           </div>
           <div class="skill-group">
             <h3>Data Science</h3>
@@ -374,7 +372,7 @@
               <li><svg aria-hidden="true"><use href="#tech-scikitlearn"/></svg>scikit-learn</li>
             </ul>
             <p>Forecasting · Clustering · NLP<br>A/B testing · Hypothesis testing</p>
-            <a data-project href="#segments">Buyer segmentation <span aria-hidden="true">→</span></a>
+            <a data-project href="#card-segments">Buyer segmentation <span aria-hidden="true">→</span></a>
           </div>
           <div class="skill-group">
             <h3>Data Engineering</h3>
@@ -384,7 +382,7 @@
               <li><svg aria-hidden="true"><use href="#tech-googlebigquery"/></svg>BigQuery</li>
             </ul>
             <p>ETL pipelines · APIs · Athena<br>ClickHouse · AWS · GCP</p>
-            <a data-project href="#spark">Dota 2 Spark benchmark <span aria-hidden="true">→</span></a>
+            <a data-project href="#card-spark">Dota 2 Spark benchmark <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -395,7 +393,7 @@
           <h2 id="journey-heading">Education &amp; experience</h2>
           <p class="path-title">From IIT Kanpur<br>to <span>Johns Hopkins</span></p>
           <p>I studied electrical engineering at <strong>IIT Kanpur</strong>. After graduation, I joined CarDekho to study how people shop for cars online.</p>
-          <p>Four years later, I was building <a href="#sentry" data-project>Sentry</a>. I became curious about what people check before acting on an answer from an AI assistant.</p>
+          <p>Four years later, I was building <a href="#card-sentry" data-project>Sentry</a>. I became curious about what people check before acting on an answer from an AI assistant.</p>
           <p>At <strong>Johns Hopkins</strong>, I am pursuing a master’s in data science. I want to study how people decide when to trust AI and how to test whether an assistant’s explanations are supported by evidence.</p>
           <a class="path-resume" href="Vivek-Budania-Resume.pdf" download>Download Resume</a>
         </div>

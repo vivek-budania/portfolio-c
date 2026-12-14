@@ -16,7 +16,7 @@ theme.addEventListener('click', () => {
 const bar = document.querySelector('.bar');
 const menu = bar.querySelector('.menu');
 const navigation = [...bar.querySelectorAll('nav a')];
-const sections = navigation.map(link => document.querySelector(link.hash));
+const sections = [...document.querySelectorAll('main > section[id]')].filter(section => section.id !== 'role');
 function toggleMenu(open) {
   bar.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', open);
@@ -41,18 +41,20 @@ bar.addEventListener('focusout', e => {
   if (e.relatedTarget && !bar.contains(e.relatedTarget)) toggleMenu(false);
 });
 
-let activeIndex = 0;
+let activeLink;
 function markSection() {
-  let index = 0;
   const anchor = Math.min(180, window.innerHeight * .32);
-  for (let i = 1; i < sections.length; i++) {
-    if (sections[i].getBoundingClientRect().top <= anchor) index = i;
+  let section;
+  for (const item of sections) {
+    if (item.getBoundingClientRect().top > anchor) break;
+    section = item;
   }
-  if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) index = sections.length - 1;
-  if (activeIndex === index) return;
-  navigation[activeIndex].removeAttribute('aria-current');
-  navigation[index].setAttribute('aria-current', 'location');
-  activeIndex = index;
+  if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) section = sections[sections.length - 1];
+  const next = section && navigation.find(link => link.hash === '#' + section.id);
+  if (activeLink === next) return;
+  activeLink?.removeAttribute('aria-current');
+  next?.setAttribute('aria-current', 'location');
+  activeLink = next;
 }
 window.addEventListener('scroll', markSection, {passive:true});
 window.addEventListener('resize', markSection);
@@ -165,7 +167,7 @@ function openProject(card) {
     return;
   }
   if (!dialog.open) returnFocus = document.activeElement;
-  if (card.hidden && !history.state?.fromProfile) filter('all');
+  if (card.hidden) filter('all');
   current = card;
   const details = card.querySelector('details').cloneNode(true);
   details.querySelector('summary').remove();
@@ -179,7 +181,7 @@ function openProject(card) {
   const compare = story.querySelector('.compare');
   if (check) setupCheck(check);
   if (compare) setupComparison(compare);
-  const list = history.state?.fromProfile ? cards : visible();
+  const list = visible();
   const next = list[(list.indexOf(card) + 1) % list.length];
   nextButton.hidden = list.length < 2;
   nextButton.textContent = 'Next · ' + next.querySelector('.meta').firstChild.textContent.trim() + ' →';
@@ -224,21 +226,35 @@ copyButton.onclick = async () => {
   } catch { window.prompt('Copy this project link', url); }
 };
 function visit(card) {
-  if (location.hash !== galleryHash()) setHash(galleryHash());
+  if (!location.hash.startsWith('#card-') && location.hash !== galleryHash()) setHash(galleryHash());
   setHash('#' + card.id, true, {project:true, category});
   openProject(card);
 }
+
+// Card links reveal the poster in context. Existing case study URLs still open the dialog.
+function showCard(brief) {
+  const card = brief.closest('article');
+  filter(card.dataset.category);
+  work.querySelector('.gallery').classList.remove('condensed');
+  compact.setAttribute('aria-pressed', 'false');
+  brief.focus({preventScroll:true});
+  brief.scrollIntoView({block:'start'});
+  const tint = getComputedStyle(root).getPropertyValue('--wash').trim();
+  const highlight = {backgroundColor:tint, boxShadow:'0 0 0 9px ' + tint};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  brief.animate?.(reduced ? [highlight, highlight] : [
+    highlight, {...highlight, offset:.72}, {backgroundColor:'transparent', boxShadow:'0 0 0 9px transparent'}
+  ], reduced ? 1200 : 2200);
+}
+for (const link of document.querySelectorAll('[data-project]')) {
+  link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    if (location.hash !== link.hash) setHash(link.hash, true);
+    showCard(document.querySelector(link.hash));
+  });
+}
 if (canOpen) {
-  // Profile links should return to their origin without resetting the project filter.
-  for (const link of document.querySelectorAll('[data-project]')) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      e.preventDefault();
-      setHash(link.hash, true, {project:true, fromProfile:true});
-      openProject(document.querySelector(link.hash));
-    });
-  }
   for (const card of cards) {
     const details = card.querySelector('details');
     const trigger = document.createElement('button');
@@ -261,7 +277,10 @@ function followLink() {
   } else {
     const wasOpen = dialog.open;
     dismiss();
-    if (group || hash === 'work') {
+    const brief = hash.startsWith('card-') && document.getElementById(hash);
+    if (brief && !wasOpen) {
+      showCard(brief);
+    } else if (group || hash === 'work') {
       filter(group ? group.dataset.category : 'featured');
       if (group && !wasOpen) work.scrollIntoView();
     }

@@ -110,7 +110,7 @@ h1,h2,h3 {font-weight:630;line-height:1.12;letter-spacing:-.036em}
 .results strong {display:block;font-size:clamp(43px,4.45vw,66px);color:#92bfff;font-weight:520;line-height:1.08;letter-spacing:-.055em}
 .results small {font-size:.5em;letter-spacing:-.035em;margin-left:-.18em}
 .results span {display:block;font-size:16px;line-height:1.45;color:#dae5f4;margin-top:12px;max-width:25ch;letter-spacing:-.008em;text-wrap:pretty}
-.results a::after {content:"↗";position:absolute;right:16px;top:0;color:#9dc4ff;font:18px Arial;opacity:.7}
+.results a::after {content:"→";position:absolute;right:16px;top:0;color:#9dc4ff;font:18px Arial;opacity:.7}
 .results a:hover strong,.results a:hover::after {color:white;opacity:1}
 .results a:focus-visible {outline-color:#a6cbff}
 /* Professional experience */
@@ -122,7 +122,7 @@ h1,h2,h3 {font-weight:630;line-height:1.12;letter-spacing:-.036em}
 .role-intro .tenure ~ p {margin-top:19px;color:var(--secondary);line-height:1.58;text-wrap:pretty}
 .case-list li + li {border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
 .case-list a {display:block;position:relative;padding-right:38px}
-.case-list a::after {position:absolute;top:-2px;right:4px;content:'↗';color:var(--blue);font-size:22px}
+.case-list a::after {position:absolute;top:-2px;right:4px;content:'→';color:var(--blue);font-size:22px}
 .case-list a:hover h3,.case-list a:focus-visible h3 {color:var(--blue)}
 .case-list h3 {font-size:clamp(21px,1.7vw,25px);letter-spacing:-.025em}
 .case-list p {margin-top:7px;font-size:16px;color:var(--secondary);text-wrap:pretty}
@@ -157,6 +157,8 @@ article:not([hidden]) ~ article:not([hidden]) {border-top:1px solid var(--line);
 .meta {color:var(--blue);font-weight:610;display:flex;align-items:center;gap:10px;font-size:16px}
 .meta span {color:var(--quiet);font-weight:450;font-size:15px}
 .meta span::before {content:"/";margin-right:10px}
+.brief {scroll-margin-top:10px;border-radius:5px}
+.brief:focus-visible {outline-offset:6px}
 .brief h3 {font-size:clamp(27px,2.65vw,38px);margin:7px 0 12px;text-wrap:balance}
 .brief h3+p {color:var(--secondary);font-size:clamp(17px,1.36vw,19px);line-height:1.54;letter-spacing:-.008em;text-wrap:pretty;max-width:70ch}
 .cover {width:100%;border-radius:16px;background:var(--wash);margin-top:21px;outline:1px solid #72819c26;outline-offset:-1px}
