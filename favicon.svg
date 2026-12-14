@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -6 48 48">
+  <title>Vivek Budania</title>
+  <style>
+    path {fill:#1356c4}
+    @media (prefers-color-scheme:dark) {path {fill:#92bcff}}
+  </style>
+  <path d="M0 2H9.2L15.6 23.3 24.5 2H37C48 2 50 13.9 42 17.4C51 21 48 34 36 34H22L25 27H35.6C40.5 27 40.8 21 36 21H27.5L30.1 15H35.5C40.5 15 40.9 9 36 9H30L19.5 34H10.7Z"/>
+</svg>
